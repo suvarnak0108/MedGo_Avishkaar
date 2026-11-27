@@ -25,8 +25,8 @@ export const EmergencyModal: React.FC<EmergencyModalProps> = ({ isOpen, onClose,
               <ShieldAlert className="w-8 h-8 text-white animate-pulse" />
             </div>
             <div>
-              <h2 className="text-xl font-bold tracking-tight">EMERGENCY MEDICAL ASSISTANCE</h2>
-              <p className="text-red-100 text-xs font-medium mt-0.5">National Response & First Responders (India)</p>
+              <h2 className="text-xl font-bold tracking-tight">{t('emergencyModal.title')}</h2>
+              <p className="text-red-100 text-xs font-medium mt-0.5">{t('emergencyModal.sub')}</p>
             </div>
           </div>
           <button
@@ -44,14 +44,14 @@ export const EmergencyModal: React.FC<EmergencyModalProps> = ({ isOpen, onClose,
             <div className="p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-800 flex items-start gap-2.5">
               <AlertTriangle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
               <div>
-                <span className="font-bold">Detected Warning Sign: </span>
+                <span className="font-bold">{t('emergencyModal.detected')} </span>
                 {reason}
               </div>
             </div>
           )}
 
-          <p className="text-sm text-slate-700 font-medium">
-            If you or someone near you is experiencing severe chest pain, sudden slurred speech, acute breathlessness, or heavy bleeding, call immediately:
+          <p className="text-sm text-slate-700 font-medium leading-relaxed">
+            {t('emergencyModal.prompt')}
           </p>
 
           {/* Big Action Call Buttons */}
@@ -61,7 +61,7 @@ export const EmergencyModal: React.FC<EmergencyModalProps> = ({ isOpen, onClose,
               className="flex items-center justify-center gap-3 py-4 px-5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold shadow-md hover:shadow-lg transition text-base active:scale-95"
             >
               <PhoneCall className="w-6 h-6 animate-bounce" />
-              <span>Call 112 (National)</span>
+              <span>{t('emergencyModal.call112')}</span>
             </a>
 
             <a
@@ -69,7 +69,7 @@ export const EmergencyModal: React.FC<EmergencyModalProps> = ({ isOpen, onClose,
               className="flex items-center justify-center gap-3 py-4 px-5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-bold shadow-md hover:shadow-lg transition text-base active:scale-95"
             >
               <PhoneCall className="w-6 h-6" />
-              <span>Call 108 (Ambulance)</span>
+              <span>{t('emergencyModal.call108')}</span>
             </a>
           </div>
 
@@ -82,24 +82,24 @@ export const EmergencyModal: React.FC<EmergencyModalProps> = ({ isOpen, onClose,
             className="w-full py-3 px-4 border-2 border-slate-300 hover:border-slate-400 bg-slate-50 hover:bg-slate-100 rounded-xl font-semibold text-slate-800 text-sm flex items-center justify-center gap-2 transition"
           >
             <Navigation className="w-4 h-4 text-medgo-teal" />
-            <span>Find Nearest Emergency Facility (Offline Cached)</span>
+            <span>{t('emergencyModal.findNearest')}</span>
           </button>
 
           {/* Essential First-Aid Action Cards */}
           <div className="pt-2 border-t border-slate-100">
             <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
               <Heart className="w-3.5 h-3.5 text-red-500" />
-              Authoritative Life-Support Measures
+              {t('emergencyModal.lifeSupportHeader')}
             </h4>
             <ul className="text-xs text-slate-600 space-y-1.5 pl-4 list-disc">
-              <li>Keep patient in a seated or comfortable resting position; loosen tight clothing.</li>
-              <li>Do NOT give solids or liquids if the person is drowsy or choking.</li>
-              <li>In suspected stroke (FAST signs), note the exact time symptoms started.</li>
+              <li>{t('emergencyModal.tip1')}</li>
+              <li>{t('emergencyModal.tip2')}</li>
+              <li>{t('emergencyModal.tip3')}</li>
             </ul>
           </div>
 
           <div className="text-[11px] text-slate-400 text-center italic">
-            MedGo is a digital assistance prototype. Emergency call links require an active cellular connection on your device.
+            {t('emergencyModal.disclaimer')}
           </div>
         </div>
       </div>

@@ -43,7 +43,7 @@ export const Navbar: React.FC = () => {
                   India
                 </span>
               </div>
-              <p className="text-[10px] text-medgo-text-secondary hidden sm:block font-medium">Healthcare Solutions on the Go</p>
+              <p className="text-[10px] text-medgo-text-secondary hidden sm:block font-medium">{t('tagline')}</p>
             </div>
           </Link>
 
@@ -70,16 +70,16 @@ export const Navbar: React.FC = () => {
                 {role === 'doctor' && (
                   <>
                     <Link to="/doctor/dashboard" className="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-medgo-teal transition">
-                      Clinical Dashboard
+                      {t('doctor.workspace')}
                     </Link>
                     <Link to="/doctor/consultations" className="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-medgo-teal transition">
-                      Triage Queue
+                      {t('doctor.triageQueue')}
                     </Link>
                   </>
                 )}
                 {role === 'admin' && (
                   <Link to="/admin/dashboard" className="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-medgo-teal transition">
-                    Admin Portal
+                    {t('nav.admin')}
                   </Link>
                 )}
               </>
@@ -223,14 +223,14 @@ export const Navbar: React.FC = () => {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="block px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-100"
                 >
-                  Clinical Dashboard
+                  {t('doctor.workspace')}
                 </Link>
                 <Link
                   to="/doctor/consultations"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="block px-3 py-2 rounded-lg text-sm font-semibold hover:bg-slate-100"
                 >
-                  Triage Queue
+                  {t('doctor.triageQueue')}
                 </Link>
               </>
             )}
@@ -239,7 +239,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setIsMobileMenuOpen(false)}
               className="block px-3 py-2 rounded-lg text-sm font-semibold text-medgo-teal hover:bg-medgo-teal-50"
             >
-              Switch Demo Role (Patient / Doctor / Admin)
+              {t('nav.switchDemoRole')}
             </Link>
           </div>
         )}

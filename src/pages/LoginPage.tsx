@@ -13,9 +13,11 @@ import {
 } from 'lucide-react';
 import { useAuthStore } from '@/stores/authStore';
 import type { UserRole } from '@/types';
+import { useTranslation } from 'react-i18next';
 
 export const LoginPage: React.FC = () => {
-  const { loginDemoUser, isAuthenticated, role } = useAuthStore();
+  const { loginDemoUser } = useAuthStore();
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState<'login' | 'register'>('login');
@@ -43,7 +45,6 @@ export const LoginPage: React.FC = () => {
         setError('Please enter both email and password.');
         return;
       }
-      // Check if credentials match any demo accounts or simulate standard login
       if (email === 'doctor@medgo.demo') {
         loginDemoUser('doctor');
         navigate('/doctor/dashboard');
@@ -55,15 +56,12 @@ export const LoginPage: React.FC = () => {
         navigate('/patient/dashboard');
       }
     } else {
-      // Registration
       if (!email || !fullName) {
         setError('Please complete all required fields.');
         return;
       }
       if (selectedRole === 'doctor') {
-        setSuccessNotice(
-          'Doctor registration submitted! As per medical safety rules, your profile is currently PENDING approval from an administrator.'
-        );
+        setSuccessNotice(t('auth.doctorPendingNotice'));
       } else {
         loginDemoUser('patient');
         navigate('/patient/dashboard');
@@ -79,18 +77,18 @@ export const LoginPage: React.FC = () => {
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white shadow-md p-2 border border-slate-200">
             <img src="/logo.svg" alt="MedGo" className="w-10 h-10" />
           </div>
-          <h1 className="text-2xl font-black text-medgo-navy tracking-tight">MedGo Access Portal</h1>
-          <p className="text-xs text-slate-500 font-medium">Healthcare Solutions on the Go</p>
+          <h1 className="text-2xl font-black text-medgo-navy tracking-tight">{t('auth.portalTitle')}</h1>
+          <p className="text-xs text-slate-500 font-medium">{t('auth.portalSub')}</p>
         </div>
 
-        {/* 1-CLICK DEMO REVIEWER ACCOUNTS (Featured for Hackathon Evaluators) */}
+        {/* 1-CLICK DEMO REVIEWER ACCOUNTS */}
         <div className="bg-gradient-to-br from-medgo-teal-50 to-blue-50/50 rounded-2xl p-5 border border-medgo-teal-100 shadow-sm space-y-3">
           <div className="flex items-center gap-2 text-xs font-bold text-medgo-teal-dark uppercase tracking-wider">
             <Sparkles className="w-4 h-4 text-medgo-teal" />
-            <span>Fast Reviewer Demo Logins (1-Click)</span>
+            <span>{t('auth.demoHeader')}</span>
           </div>
           <p className="text-xs text-slate-600">
-            Click any seeded persona to test the end-to-end healthcare workflow with synthetic clinical data:
+            {t('auth.demoDesc')}
           </p>
 
           <div className="grid grid-cols-3 gap-2 pt-1">
@@ -99,7 +97,7 @@ export const LoginPage: React.FC = () => {
               className="flex flex-col items-center justify-center p-3 bg-white hover:bg-medgo-teal hover:text-white text-slate-700 rounded-xl border border-slate-200 shadow-sm hover:shadow transition group text-center active:scale-95"
             >
               <User className="w-5 h-5 text-medgo-teal group-hover:text-white mb-1" />
-              <span className="text-xs font-bold">Patient</span>
+              <span className="text-xs font-bold">{t('auth.patientRole')}</span>
               <span className="text-[10px] opacity-70">Ramesh N.</span>
             </button>
 
@@ -108,7 +106,7 @@ export const LoginPage: React.FC = () => {
               className="flex flex-col items-center justify-center p-3 bg-white hover:bg-medgo-blue hover:text-white text-slate-700 rounded-xl border border-slate-200 shadow-sm hover:shadow transition group text-center active:scale-95"
             >
               <Stethoscope className="w-5 h-5 text-medgo-blue group-hover:text-white mb-1" />
-              <span className="text-xs font-bold">Doctor</span>
+              <span className="text-xs font-bold">{t('auth.doctorRole')}</span>
               <span className="text-[10px] opacity-70">Dr. Ananya</span>
             </button>
 
@@ -117,7 +115,7 @@ export const LoginPage: React.FC = () => {
               className="flex flex-col items-center justify-center p-3 bg-white hover:bg-slate-900 hover:text-white text-slate-700 rounded-xl border border-slate-200 shadow-sm hover:shadow transition group text-center active:scale-95"
             >
               <ShieldCheck className="w-5 h-5 text-slate-700 group-hover:text-white mb-1" />
-              <span className="text-xs font-bold">Admin</span>
+              <span className="text-xs font-bold">{t('auth.adminRole')}</span>
               <span className="text-[10px] opacity-70">Approvals</span>
             </button>
           </div>
@@ -139,7 +137,7 @@ export const LoginPage: React.FC = () => {
                   : 'border-transparent text-slate-400 hover:text-slate-600'
               }`}
             >
-              Log In
+              {t('auth.logInTab')}
             </button>
             <button
               onClick={() => {
@@ -153,7 +151,7 @@ export const LoginPage: React.FC = () => {
                   : 'border-transparent text-slate-400 hover:text-slate-600'
               }`}
             >
-              Register New Account
+              {t('auth.registerTab')}
             </button>
           </div>
 
@@ -175,7 +173,7 @@ export const LoginPage: React.FC = () => {
             {activeTab === 'register' && (
               <>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">{t('auth.fullNameLabel')}</label>
                   <input
                     type="text"
                     value={fullName}
@@ -186,7 +184,7 @@ export const LoginPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Register As</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">{t('auth.registerAsLabel')}</label>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
@@ -198,7 +196,7 @@ export const LoginPage: React.FC = () => {
                       }`}
                     >
                       <User className="w-4 h-4" />
-                      <span>Patient</span>
+                      <span>{t('auth.patientBtn')}</span>
                     </button>
                     <button
                       type="button"
@@ -210,7 +208,7 @@ export const LoginPage: React.FC = () => {
                       }`}
                     >
                       <Stethoscope className="w-4 h-4" />
-                      <span>Doctor (Requires Admin Approval)</span>
+                      <span>{t('auth.doctorBtn')}</span>
                     </button>
                   </div>
                 </div>
@@ -218,7 +216,7 @@ export const LoginPage: React.FC = () => {
             )}
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">{t('auth.emailLabel')}</label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                 <input
@@ -232,7 +230,7 @@ export const LoginPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Password</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">{t('auth.passwordLabel')}</label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                 <input
@@ -249,13 +247,13 @@ export const LoginPage: React.FC = () => {
               type="submit"
               className="w-full py-3 bg-medgo-teal hover:bg-medgo-teal-dark text-white rounded-xl font-bold text-sm shadow-md transition flex items-center justify-center gap-2 active:scale-95"
             >
-              <span>{activeTab === 'login' ? 'Sign In to MedGo' : 'Submit Registration'}</span>
+              <span>{activeTab === 'login' ? t('auth.signInBtn') : t('auth.submitRegBtn')}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
 
           <div className="text-[11px] text-slate-500 text-center leading-relaxed">
-            By signing in, you agree that MedGo is an assistive telemedicine prototype and agree to our consent and clinical safety protocols.
+            {t('auth.authDisclaimer')}
           </div>
         </div>
       </div>

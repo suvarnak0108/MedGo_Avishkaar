@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   ShieldAlert,
   WifiOff,
@@ -10,18 +10,13 @@ import {
   ArrowRight,
   PhoneCall,
   Clock,
-  Sparkles,
-  HelpCircle,
-  FileCheck2,
-  Share2,
-  ChevronRight
+  FileCheck2
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { EmergencyModal } from '@/components/common/EmergencyModal';
 
 export const LandingPage: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const [isEmergencyOpen, setIsEmergencyOpen] = useState(false);
 
   return (
@@ -34,16 +29,15 @@ export const LandingPage: React.FC = () => {
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-medgo-teal-50 border border-medgo-teal-100 text-medgo-teal-dark text-xs font-semibold">
                 <span className="w-2 h-2 rounded-full bg-medgo-teal animate-pulse"></span>
-                <span>Bridging Urban-Rural Healthcare Gaps in India</span>
+                <span>{t('hero.bridgeTag')}</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-medgo-navy tracking-tight leading-[1.15]">
-                Quality Healthcare, <br />
-                <span className="text-medgo-teal">Wherever You Are.</span>
+                {t('hero.headline')}
               </h1>
 
               <p className="text-base sm:text-lg text-medgo-text-secondary max-w-2xl font-normal leading-relaxed">
-                Access doctors, specialists and essential healthcare services through an accessible, offline-first digital healthcare platform designed for every community.
+                {t('hero.subheadline')}
               </p>
 
               {/* Action Buttons */}
@@ -72,7 +66,7 @@ export const LandingPage: React.FC = () => {
                   className="inline-flex items-center gap-2 text-xs font-bold text-red-600 hover:text-red-700 transition underline underline-offset-4"
                 >
                   <PhoneCall className="w-4 h-4" />
-                  <span>Need Immediate Emergency Assistance? Dial 112 / 108</span>
+                  <span>{t('hero.emergencyCall')}</span>
                 </button>
               </div>
             </div>
@@ -86,27 +80,27 @@ export const LandingPage: React.FC = () => {
                       <Stethoscope className="w-5 h-5 text-medgo-teal" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-slate-800">MedGo Clinical Screening</h4>
-                      <p className="text-[11px] text-slate-500">Offline-Ready Decision Support</p>
+                      <h4 className="text-sm font-bold text-slate-800">{t('hero.previewTitle')}</h4>
+                      <p className="text-[11px] text-slate-500">{t('hero.previewSubtitle')}</p>
                     </div>
                   </div>
                   <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    Offline Active
+                    {t('hero.offlineActive')}
                   </span>
                 </div>
 
                 <div className="py-4 space-y-3">
                   <div className="p-3 bg-slate-50 rounded-xl text-xs space-y-1">
-                    <span className="font-semibold text-slate-700">1. Symptom Entry:</span>
-                    <p className="text-slate-600">Structured multi-step form with regional language voice input.</p>
+                    <span className="font-semibold text-slate-700">{t('hero.step1Title')}</span>
+                    <p className="text-slate-600">{t('hero.step1Desc')}</p>
                   </div>
                   <div className="p-3 bg-amber-50/70 border border-amber-200/60 rounded-xl text-xs space-y-1">
-                    <span className="font-semibold text-amber-800">2. Deterministic Warning Signs:</span>
-                    <p className="text-amber-700">Immediate rule-based checks for cardiac, stroke & respiratory distress.</p>
+                    <span className="font-semibold text-amber-800">{t('hero.step2Title')}</span>
+                    <p className="text-amber-700">{t('hero.step2Desc')}</p>
                   </div>
                   <div className="p-3 bg-medgo-blue-50/60 rounded-xl text-xs space-y-1">
-                    <span className="font-semibold text-medgo-blue-dark">3. Doctor-Led Assessment:</span>
-                    <p className="text-slate-600">Registered clinicians review structured cases and provide simulated care plans.</p>
+                    <span className="font-semibold text-medgo-blue-dark">{t('hero.step3Title')}</span>
+                    <p className="text-slate-600">{t('hero.step3Desc')}</p>
                   </div>
                 </div>
 
@@ -114,7 +108,7 @@ export const LandingPage: React.FC = () => {
                   <span className="flex items-center gap-1">
                     <CheckCircle className="w-3.5 h-3.5 text-medgo-teal" /> English • తెలుగు • हिन्दी
                   </span>
-                  <span>100% Free Tier</span>
+                  <span>{t('hero.freeTier')}</span>
                 </div>
               </div>
             </div>
@@ -127,10 +121,10 @@ export const LandingPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-medgo-navy">
-              Challenges in Rural & Semi-Urban Healthcare
+              {t('challenges.title')}
             </h2>
             <p className="mt-3 text-slate-600 text-sm sm:text-base">
-              Millions in rural India face systemic obstacles in securing timely medical assessment.
+              {t('challenges.subtitle')}
             </p>
           </div>
 
@@ -139,9 +133,9 @@ export const LandingPage: React.FC = () => {
               <div className="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center text-red-600 font-bold">
                 <Clock className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-slate-800">Long-Distance Travel</h3>
+              <h3 className="text-lg font-bold text-slate-800">{t('challenges.travelTitle')}</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Patients often travel 30 to 100+ km to reach district hospitals for basic evaluations, incurring high travel costs and lost daily wages.
+                {t('challenges.travelDesc')}
               </p>
             </div>
 
@@ -149,9 +143,9 @@ export const LandingPage: React.FC = () => {
               <div className="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center text-amber-700 font-bold">
                 <WifiOff className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-slate-800">Unreliable Connectivity</h3>
+              <h3 className="text-lg font-bold text-slate-800">{t('challenges.connectivityTitle')}</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Conventional telemedicine platforms fail when cell towers or broadband networks drop. MedGo works fully offline with persistent local queuing.
+                {t('challenges.connectivityDesc')}
               </p>
             </div>
 
@@ -159,9 +153,9 @@ export const LandingPage: React.FC = () => {
               <div className="w-12 h-12 rounded-xl bg-medgo-teal-100 flex items-center justify-center text-medgo-teal-dark font-bold">
                 <Stethoscope className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-slate-800">Specialist Scarcity</h3>
+              <h3 className="text-lg font-bold text-slate-800">{t('challenges.specialistTitle')}</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Primary health centres often lack cardiologists, pulmonologists, and neurologists. MedGo facilitates structured digital specialist referrals.
+                {t('challenges.specialistDesc')}
               </p>
             </div>
           </div>
@@ -173,10 +167,10 @@ export const LandingPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-medgo-navy">
-              How MedGo Empowers Underserved Communities
+              {t('pillars.title')}
             </h2>
             <p className="mt-3 text-slate-600 text-sm sm:text-base">
-              Engineered with an offline-first architecture, multilingual access, and human-in-the-loop clinical safety.
+              {t('pillars.subtitle')}
             </p>
           </div>
 
@@ -185,40 +179,32 @@ export const LandingPage: React.FC = () => {
               <div className="w-10 h-10 rounded-lg bg-medgo-teal/10 flex items-center justify-center text-medgo-teal">
                 <WifiOff className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-slate-800 text-base">Offline-First Engine</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Dexie.js IndexedDB outbox stores drafts, symptoms, and facilities. Automatically synchronizes once your connection is restored.
-              </p>
+              <h4 className="font-bold text-slate-800 text-base">{t('pillars.offlineTitle')}</h4>
+              <p className="text-xs text-slate-600 leading-relaxed">{t('pillars.offlineDesc')}</p>
             </div>
 
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
               <div className="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center text-red-600">
                 <ShieldAlert className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-slate-800 text-base">Rule-Based Red Flags</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Deterministic clinical rules screen for chest pain, stroke (FAST criteria), severe bleeding, and critical vitals without requiring cloud AI.
-              </p>
+              <h4 className="font-bold text-slate-800 text-base">{t('pillars.redFlagsTitle')}</h4>
+              <p className="text-xs text-slate-600 leading-relaxed">{t('pillars.redFlagsDesc')}</p>
             </div>
 
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
               <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
                 <MapPin className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-slate-800 text-base">Nearby Care Discovery</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                OpenStreetMap & Overpass API facility discovery maps hospitals, PHCs, CHCs, and pharmacies with offline cached lists.
-              </p>
+              <h4 className="font-bold text-slate-800 text-base">{t('pillars.facilitiesTitle')}</h4>
+              <p className="text-xs text-slate-600 leading-relaxed">{t('pillars.facilitiesDesc')}</p>
             </div>
 
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
               <div className="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
                 <Languages className="w-5 h-5" />
               </div>
-              <h4 className="font-bold text-slate-800 text-base">Trilingual Access</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Complete UI translations bundled locally in English, Telugu (తెలుగు), and Hindi (हिन्दी) with voice input support.
-              </p>
+              <h4 className="font-bold text-slate-800 text-base">{t('pillars.trilingualTitle')}</h4>
+              <p className="text-xs text-slate-600 leading-relaxed">{t('pillars.trilingualDesc')}</p>
             </div>
           </div>
         </div>
@@ -228,43 +214,35 @@ export const LandingPage: React.FC = () => {
       <section className="py-16 bg-white border-b border-medgo-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-xs font-bold text-medgo-teal uppercase tracking-wider">Simple 4-Step Process</span>
+            <span className="text-xs font-bold text-medgo-teal uppercase tracking-wider">{t('howItWorks.badge')}</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-medgo-navy mt-1">
-              How Consultation Works
+              {t('howItWorks.title')}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div className="relative p-5 rounded-2xl bg-slate-50 border border-slate-200">
               <span className="text-3xl font-black text-medgo-teal/20">01</span>
-              <h4 className="text-base font-bold text-slate-800 mt-2">Enter Symptoms</h4>
-              <p className="text-xs text-slate-600 mt-1">
-                Describe chief complaints in English, Telugu, or Hindi, or speak via Web Speech.
-              </p>
+              <h4 className="text-base font-bold text-slate-800 mt-2">{t('howItWorks.step1Title')}</h4>
+              <p className="text-xs text-slate-600 mt-1">{t('howItWorks.step1Desc')}</p>
             </div>
 
             <div className="relative p-5 rounded-2xl bg-slate-50 border border-slate-200">
               <span className="text-3xl font-black text-medgo-teal/20">02</span>
-              <h4 className="text-base font-bold text-slate-800 mt-2">Screen Warning Signs</h4>
-              <p className="text-xs text-slate-600 mt-1">
-                Deterministic engine immediately checks for emergencies and priority indicators.
-              </p>
+              <h4 className="text-base font-bold text-slate-800 mt-2">{t('howItWorks.step2Title')}</h4>
+              <p className="text-xs text-slate-600 mt-1">{t('howItWorks.step2Desc')}</p>
             </div>
 
             <div className="relative p-5 rounded-2xl bg-slate-50 border border-slate-200">
               <span className="text-3xl font-black text-medgo-teal/20">03</span>
-              <h4 className="text-base font-bold text-slate-800 mt-2">Doctor Review</h4>
-              <p className="text-xs text-slate-600 mt-1">
-                Assigned clinician reviews patient case, vitals, and medical history.
-              </p>
+              <h4 className="text-base font-bold text-slate-800 mt-2">{t('howItWorks.step3Title')}</h4>
+              <p className="text-xs text-slate-600 mt-1">{t('howItWorks.step3Desc')}</p>
             </div>
 
             <div className="relative p-5 rounded-2xl bg-slate-50 border border-slate-200">
               <span className="text-3xl font-black text-medgo-teal/20">04</span>
-              <h4 className="text-base font-bold text-slate-800 mt-2">Care Plan & Rx</h4>
-              <p className="text-xs text-slate-600 mt-1">
-                Receive provisional diagnosis, medication advice, or specialist referral.
-              </p>
+              <h4 className="text-base font-bold text-slate-800 mt-2">{t('howItWorks.step4Title')}</h4>
+              <p className="text-xs text-slate-600 mt-1">{t('howItWorks.step4Desc')}</p>
             </div>
           </div>
         </div>
@@ -276,9 +254,9 @@ export const LandingPage: React.FC = () => {
           <div className="inline-flex p-3 bg-amber-100 rounded-full text-amber-800 mb-1">
             <FileCheck2 className="w-6 h-6" />
           </div>
-          <h3 className="text-xl font-bold text-slate-900">Medical Safety & Prototype Disclaimer</h3>
+          <h3 className="text-xl font-bold text-slate-900">{t('safety.title')}</h3>
           <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-            MedGo is an assistive clinical decision-support and telemedicine prototype developed for a 24-hour hackathon. MedGo does NOT autonomously prescribe medications, make definitive medical diagnoses, or replace licensed doctors. In acute medical crises, always call national emergency services (112 / 108) or report to the nearest hospital casualty department.
+            {t('safety.desc')}
           </p>
         </div>
       </section>
@@ -287,29 +265,23 @@ export const LandingPage: React.FC = () => {
       <section className="py-16 bg-white border-b border-medgo-border">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-medgo-navy">Frequently Asked Questions</h2>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-medgo-navy">{t('faq.title')}</h2>
           </div>
 
           <div className="space-y-4">
             <div className="p-5 rounded-xl border border-slate-200 bg-slate-50/50">
-              <h4 className="font-bold text-sm text-slate-800">Does MedGo work without internet connection?</h4>
-              <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                Yes. Symptom intake, preliminary warning-sign screening, previously saved health records, and cached nearby healthcare facilities function fully offline using IndexedDB and Workbox service worker caching. Once internet connectivity is restored, consultation requests automatically synchronize with doctors.
-              </p>
+              <h4 className="font-bold text-sm text-slate-800">{t('faq.q1')}</h4>
+              <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{t('faq.a1')}</p>
             </div>
 
             <div className="p-5 rounded-xl border border-slate-200 bg-slate-50/50">
-              <h4 className="font-bold text-sm text-slate-800">Does AI make medical decisions or issue prescriptions?</h4>
-              <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                No. Artificial intelligence is solely used for unstructured text summarization and organization. Prescriptions and diagnoses are strictly created by registered human physicians.
-              </p>
+              <h4 className="font-bold text-sm text-slate-800">{t('faq.q2')}</h4>
+              <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{t('faq.a2')}</p>
             </div>
 
             <div className="p-5 rounded-xl border border-slate-200 bg-slate-50/50">
-              <h4 className="font-bold text-sm text-slate-800">What languages are supported?</h4>
-              <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                English, Telugu (తెలుగు), and Hindi (हिन्दी) are supported natively with complete offline interface translation catalogs and regional speech recognition where browser APIs permit.
-              </p>
+              <h4 className="font-bold text-sm text-slate-800">{t('faq.q3')}</h4>
+              <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{t('faq.a3')}</p>
             </div>
           </div>
         </div>
@@ -324,39 +296,35 @@ export const LandingPage: React.FC = () => {
                 <img src="/logo.svg" alt="MedGo" className="w-7 h-7" />
                 <span className="text-lg font-bold text-white">MedGo</span>
               </div>
-              <p className="text-xs leading-relaxed">
-                Healthcare Solutions on the Go. An offline-first telemedicine and clinical decision support system for India.
-              </p>
+              <p className="text-xs leading-relaxed">{t('footer.desc')}</p>
             </div>
 
             <div>
-              <h5 className="text-xs font-bold text-white uppercase tracking-wider mb-3">Roles</h5>
+              <h5 className="text-xs font-bold text-white uppercase tracking-wider mb-3">{t('footer.rolesTitle')}</h5>
               <ul className="text-xs space-y-2">
-                <li><Link to="/login" className="hover:text-white transition">Patient Portal</Link></li>
-                <li><Link to="/login" className="hover:text-white transition">Doctor Portal</Link></li>
-                <li><Link to="/login" className="hover:text-white transition">Administrator Portal</Link></li>
+                <li><Link to="/login" className="hover:text-white transition">{t('footer.patientPortal')}</Link></li>
+                <li><Link to="/login" className="hover:text-white transition">{t('footer.doctorPortal')}</Link></li>
+                <li><Link to="/login" className="hover:text-white transition">{t('footer.adminPortal')}</Link></li>
               </ul>
             </div>
 
             <div>
-              <h5 className="text-xs font-bold text-white uppercase tracking-wider mb-3">Emergency Response</h5>
+              <h5 className="text-xs font-bold text-white uppercase tracking-wider mb-3">{t('footer.emergencyTitle')}</h5>
               <ul className="text-xs space-y-2">
-                <li><a href="tel:112" className="text-red-400 hover:text-red-300 font-semibold">National Emergency: 112</a></li>
-                <li><a href="tel:108" className="text-amber-400 hover:text-amber-300 font-semibold">Ambulance: 108</a></li>
-                <li><Link to="/patient/facilities" className="hover:text-white transition">Nearby Emergency Facilities</Link></li>
+                <li><a href="tel:112" className="text-red-400 hover:text-red-300 font-semibold">{t('footer.emergency112')}</a></li>
+                <li><a href="tel:108" className="text-amber-400 hover:text-amber-300 font-semibold">{t('footer.emergency108')}</a></li>
+                <li><Link to="/patient/facilities" className="hover:text-white transition">{t('footer.nearbyFacilities')}</Link></li>
               </ul>
             </div>
 
             <div>
-              <h5 className="text-xs font-bold text-white uppercase tracking-wider mb-3">Technology</h5>
-              <p className="text-xs leading-relaxed">
-                Built with React, Vite, TypeScript, Tailwind CSS, Supabase, Dexie.js, OpenStreetMap, and Leaflet.
-              </p>
+              <h5 className="text-xs font-bold text-white uppercase tracking-wider mb-3">{t('footer.techTitle')}</h5>
+              <p className="text-xs leading-relaxed">{t('footer.techDesc')}</p>
             </div>
           </div>
 
           <div className="pt-8 border-t border-slate-800 text-center text-[11px] text-slate-500">
-            &copy; {new Date().getFullYear()} MedGo — Hackathon Demonstration Prototype. Simulated data only.
+            &copy; {new Date().getFullYear()} {t('footer.copyright')}
           </div>
         </div>
       </footer>

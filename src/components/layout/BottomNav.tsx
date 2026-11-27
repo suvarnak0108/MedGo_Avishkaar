@@ -34,7 +34,7 @@ export const BottomNav: React.FC = () => {
           }
         >
           <Stethoscope className="w-5 h-5 mb-0.5" />
-          <span>Symptoms</span>
+          <span>{t('nav.symptoms')}</span>
         </NavLink>
 
         <NavLink
@@ -46,7 +46,7 @@ export const BottomNav: React.FC = () => {
           }
         >
           <MapPin className="w-5 h-5 mb-0.5" />
-          <span>Facilities</span>
+          <span>{t('nav.facilities')}</span>
         </NavLink>
 
         <NavLink
@@ -58,7 +58,7 @@ export const BottomNav: React.FC = () => {
           }
         >
           <FileText className="w-5 h-5 mb-0.5" />
-          <span>Records</span>
+          <span>{t('nav.healthRecords')}</span>
         </NavLink>
       </div>
     </nav>
