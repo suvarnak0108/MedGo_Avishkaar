@@ -60,7 +60,19 @@ export const DoctorConsultationWorkspace: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    if (id) loadData(id);
+    if (id) {
+      loadData(id);
+      const unsubscribe = ConsultationService.subscribeToConsultation(
+        id,
+        (incomingMsg) => {
+          setMessages((prev) => {
+            if (prev.some((m) => m.id === incomingMsg.id)) return prev;
+            return [...prev, incomingMsg];
+          });
+        }
+      );
+      return () => unsubscribe();
+    }
   }, [id]);
 
   const loadData = async (consultId: string) => {

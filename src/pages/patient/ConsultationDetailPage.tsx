@@ -32,7 +32,22 @@ export const ConsultationDetailPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (id) loadData(id);
+    if (id) {
+      loadData(id);
+      const unsubscribe = ConsultationService.subscribeToConsultation(
+        id,
+        (incomingMsg) => {
+          setMessages((prev) => {
+            if (prev.some((m) => m.id === incomingMsg.id)) return prev;
+            return [...prev, incomingMsg];
+          });
+        },
+        (updatedStatus) => {
+          setConsultation((prev) => (prev ? { ...prev, status: updatedStatus } : null));
+        }
+      );
+      return () => unsubscribe();
+    }
   }, [id]);
 
   const loadData = async (consultId: string) => {

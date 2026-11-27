@@ -1,5 +1,6 @@
 import { offlineDb } from '@/lib/offline/db';
 import { INITIAL_CONSULTATIONS } from '@/lib/demoData';
+import { supabase, isLiveSupabaseConfigured } from '@/lib/supabase/client';
 import type {
   ClinicalAssessment,
   Consultation,
@@ -19,6 +20,60 @@ export class ConsultationService {
         await offlineDb.consultations.put(c);
       }
     }
+  }
+
+  /**
+   * Realtime subscription for live patient-doctor chat & consultation status updates
+   */
+  static subscribeToConsultation(
+    consultationId: string,
+    onMessage: (msg: ConsultationMessage) => void,
+    onStatusChange?: (status: Consultation['status']) => void
+  ) {
+    if (!isLiveSupabaseConfigured) {
+      // Polling fallback for local mode
+      const interval = setInterval(async () => {
+        const msgs = await this.getMessages(consultationId);
+        if (msgs.length > 0) {
+          onMessage(msgs[msgs.length - 1]);
+        }
+      }, 3000);
+      return () => clearInterval(interval);
+    }
+
+    const channel = supabase
+      .channel(`consultation-${consultationId}`)
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'consultation_messages',
+          filter: `consultation_id=eq.${consultationId}`
+        },
+        (payload: any) => {
+          onMessage(payload.new as ConsultationMessage);
+        }
+      )
+      .on(
+        'postgres_changes',
+        {
+          event: 'UPDATE',
+          schema: 'public',
+          table: 'consultations',
+          filter: `id=eq.${consultationId}`
+        },
+        (payload: any) => {
+          if (onStatusChange && payload.new?.status) {
+            onStatusChange(payload.new.status);
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }
 
   static async getConsultations(role: string, userId: string): Promise<Consultation[]> {
