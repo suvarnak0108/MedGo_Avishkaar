@@ -107,7 +107,7 @@ export const DoctorConsultationWorkspace: React.FC = () => {
     const msg = await ConsultationService.sendMessage({
       consultationId: id,
       senderId: user?.id || 'doc-001',
-      senderName: user?.full_name || 'Dr. Ananya Varma, MD',
+      senderName: user?.full_name || 'Attending Doctor',
       senderRole: 'doctor',
       content: newMessage.trim()
     });
@@ -153,7 +153,7 @@ export const DoctorConsultationWorkspace: React.FC = () => {
       await ConsultationService.submitDoctorAssessment({
         consultationId: id,
         doctorId: user?.id || 'doc-001',
-        doctorName: user?.full_name || 'Dr. Ananya Varma, MD',
+        doctorName: user?.full_name || 'Attending Doctor',
         assessment: {
           presenting_complaint: presentingComplaint || consultation?.chief_complaint || 'Complaint',
           clinical_observations: clinicalObservations || 'Clinically stable on tele-examination',
@@ -209,7 +209,7 @@ export const DoctorConsultationWorkspace: React.FC = () => {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-base font-bold text-slate-900">
-                Case #{consultation.id.slice(0, 8)}: {consultation.patient_name || 'Ramesh Naidu'}
+                Case #{consultation.id.slice(0, 8)}: {consultation.patient_name || 'Patient'}
               </h1>
               {consultation.is_emergency && (
                 <span className="px-2 py-0.5 rounded text-[10px] font-black bg-red-600 text-white animate-pulse">

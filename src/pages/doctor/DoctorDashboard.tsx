@@ -18,7 +18,7 @@ import type { Consultation } from '@/types';
 import { useAuthStore } from '@/stores/authStore';
 
 export const DoctorDashboard: React.FC = () => {
-  const { user } = useAuthStore();
+  const { user, isDemoMode } = useAuthStore();
   const navigate = useNavigate();
 
   const [consultations, setConsultations] = useState<Consultation[]>([]);
@@ -28,12 +28,12 @@ export const DoctorDashboard: React.FC = () => {
 
   useEffect(() => {
     loadQueue();
-  }, []);
+  }, [user, isDemoMode]);
 
   const loadQueue = async () => {
     try {
       setLoading(true);
-      const data = await ConsultationService.getConsultations('doctor', user?.id || 'user-doctor-001');
+      const data = await ConsultationService.getConsultations('doctor', user?.id || 'user-doctor-001', isDemoMode);
       setConsultations(data);
     } finally {
       setLoading(false);

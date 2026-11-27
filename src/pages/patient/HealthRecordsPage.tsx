@@ -20,7 +20,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { useConnectivityStore } from '@/stores/connectivityStore';
 
 export const HealthRecordsPage: React.FC = () => {
-  const { user } = useAuthStore();
+  const { user, isDemoMode } = useAuthStore();
   const { isOnline, updatePendingCount } = useConnectivityStore();
 
   const [consultations, setConsultations] = useState<Consultation[]>([]);
@@ -29,12 +29,12 @@ export const HealthRecordsPage: React.FC = () => {
 
   useEffect(() => {
     loadRecords();
-  }, [user]);
+  }, [user, isDemoMode]);
 
   const loadRecords = async () => {
     try {
       setLoading(true);
-      const data = await ConsultationService.getConsultations('patient', user?.id || 'user-patient-001');
+      const data = await ConsultationService.getConsultations('patient', user?.id || 'user-patient-001', isDemoMode);
       setConsultations(data);
 
       const pending = await offlineDb.outbox.toArray();

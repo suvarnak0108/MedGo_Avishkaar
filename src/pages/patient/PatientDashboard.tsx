@@ -21,7 +21,7 @@ import { useTranslation } from 'react-i18next';
 import { EmergencyModal } from '@/components/common/EmergencyModal';
 
 export const PatientDashboard: React.FC = () => {
-  const { user } = useAuthStore();
+  const { user, isDemoMode } = useAuthStore();
   const { isOnline, pendingCount } = useConnectivityStore();
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -32,12 +32,12 @@ export const PatientDashboard: React.FC = () => {
 
   useEffect(() => {
     loadDashboardData();
-  }, [user]);
+  }, [user, isDemoMode]);
 
   const loadDashboardData = async () => {
     try {
       setLoading(true);
-      const data = await ConsultationService.getConsultations('patient', user?.id || 'user-patient-001');
+      const data = await ConsultationService.getConsultations('patient', user?.id || 'user-patient-001', isDemoMode);
       setConsultations(data);
     } finally {
       setLoading(false);

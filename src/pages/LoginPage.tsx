@@ -89,7 +89,7 @@ export const LoginPage: React.FC = () => {
       }
 
       if (selectedRole === 'doctor') {
-        setSuccessNotice(t('auth.doctorPendingNotice'));
+        navigate('/doctor/dashboard');
       } else if (selectedRole === 'admin') {
         navigate('/admin/dashboard');
       } else {

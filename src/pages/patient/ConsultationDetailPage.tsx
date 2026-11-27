@@ -69,7 +69,7 @@ export const ConsultationDetailPage: React.FC = () => {
     const msg = await ConsultationService.sendMessage({
       consultationId: id,
       senderId: user?.id || 'user-patient-001',
-      senderName: user?.full_name || 'Ramesh Naidu',
+      senderName: user?.full_name || 'Patient',
       senderRole: 'patient',
       content: newMessage.trim()
     });
@@ -106,7 +106,7 @@ export const ConsultationDetailPage: React.FC = () => {
     doc.setFontSize(11);
     doc.text(`Consultation ID: ${consultation.id}`, 14, 40);
     doc.text(`Date: ${new Date(consultation.created_at).toLocaleDateString()}`, 14, 46);
-    doc.text(`Patient Name: ${consultation.patient_name || 'Ramesh Naidu'}`, 14, 52);
+    doc.text(`Patient Name: ${consultation.patient_name || user?.full_name || 'Patient'}`, 14, 52);
     doc.text(`Attending Doctor: ${consultation.doctor_name || 'Dr. Ananya Varma, MD'}`, 14, 58);
 
     // Chief Complaint & Symptoms

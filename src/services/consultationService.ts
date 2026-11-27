@@ -76,17 +76,35 @@ export class ConsultationService {
     };
   }
 
-  static async getConsultations(role: string, userId: string): Promise<Consultation[]> {
+  static async getConsultations(role: string, userId: string, isDemoMode: boolean = false): Promise<Consultation[]> {
     await this.ensureInitialized();
     const all = await offlineDb.consultations.toArray();
 
     if (role === 'doctor') {
-      // Doctor sees all assigned + unassigned submitted cases
-      return all.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+      if (isDemoMode) {
+        // In demo reviewer mode, show all sample cases
+        return all.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+      }
+      // For real registered doctor: show open cases awaiting doctor + cases assigned to this doctor
+      // Exclude sample completed demo cases of Ramesh Naidu
+      return all
+        .filter(
+          (c) =>
+            c.doctor_id === userId ||
+            (c.patient_id !== 'user-patient-001' &&
+              (c.status === 'awaiting_doctor_review' || c.status === 'under_review' || c.status === 'submitted'))
+        )
+        .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
     } else {
       // Patient sees their own consultations
+      if (isDemoMode) {
+        return all
+          .filter((c) => c.patient_id === userId || c.patient_id === 'user-patient-001')
+          .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+      }
+      // Real registered patient: ONLY show consultations matching their own registered userId
       return all
-        .filter((c) => c.patient_id === userId || c.patient_id === 'user-patient-001')
+        .filter((c) => c.patient_id === userId)
         .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
     }
   }
