@@ -14,6 +14,8 @@ interface AuthState {
   isDemoMode: boolean;
 
   loginDemoUser: (role: UserRole) => void;
+  registerCustomUser: (fullName: string, email: string, role: UserRole) => UserProfile;
+  loginWithCredentials: (email: string) => UserProfile;
   setUser: (user: UserProfile | null) => void;
   setLanguage: (lang: LanguageCode) => void;
   toggleHighContrast: () => void;
@@ -40,6 +42,60 @@ export const useAuthStore = create<AuthState>()(
           isAuthenticated: true,
           isDemoMode: true
         });
+      },
+
+      registerCustomUser: (fullName: string, email: string, role: UserRole) => {
+        const now = new Date().toISOString();
+        const newUser: UserProfile = {
+          id: `user-${Date.now()}`,
+          full_name: fullName.trim(),
+          email: email.trim().toLowerCase(),
+          phone: '',
+          role: role,
+          language_preference: get().language,
+          created_at: now,
+          updated_at: now
+        };
+        set({
+          user: newUser,
+          role: role,
+          isAuthenticated: true,
+          isDemoMode: false
+        });
+        return newUser;
+      },
+
+      loginWithCredentials: (email: string) => {
+        const currentUser = get().user;
+        const cleanEmail = email.trim().toLowerCase();
+        if (currentUser && currentUser.email?.toLowerCase() === cleanEmail) {
+          set({
+            isAuthenticated: true,
+            role: currentUser.role,
+            isDemoMode: false
+          });
+          return currentUser;
+        }
+
+        const nameFromEmail = cleanEmail.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+        const now = new Date().toISOString();
+        const user: UserProfile = {
+          id: `user-${Date.now()}`,
+          full_name: nameFromEmail || 'Patient',
+          email: cleanEmail,
+          phone: '',
+          role: 'patient',
+          language_preference: get().language,
+          created_at: now,
+          updated_at: now
+        };
+        set({
+          user,
+          role: 'patient',
+          isAuthenticated: true,
+          isDemoMode: false
+        });
+        return user;
       },
 
       setUser: (user) => {

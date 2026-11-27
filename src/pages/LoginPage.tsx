@@ -12,11 +12,12 @@ import {
   Info
 } from 'lucide-react';
 import { useAuthStore } from '@/stores/authStore';
+import { supabase, isLiveSupabaseConfigured } from '@/lib/supabase/client';
 import type { UserRole } from '@/types';
 import { useTranslation } from 'react-i18next';
 
 export const LoginPage: React.FC = () => {
-  const { loginDemoUser } = useAuthStore();
+  const { loginDemoUser, registerCustomUser, loginWithCredentials } = useAuthStore();
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -35,7 +36,7 @@ export const LoginPage: React.FC = () => {
     else navigate('/patient/dashboard');
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setSuccessNotice(null);
@@ -51,19 +52,47 @@ export const LoginPage: React.FC = () => {
       } else if (email === 'admin@medgo.demo') {
         loginDemoUser('admin');
         navigate('/admin/dashboard');
-      } else {
+      } else if (email === 'patient@medgo.demo') {
         loginDemoUser('patient');
         navigate('/patient/dashboard');
+      } else {
+        const loggedUser = loginWithCredentials(email);
+        if (loggedUser.role === 'doctor') navigate('/doctor/dashboard');
+        else if (loggedUser.role === 'admin') navigate('/admin/dashboard');
+        else navigate('/patient/dashboard');
       }
     } else {
       if (!email || !fullName) {
         setError('Please complete all required fields.');
         return;
       }
+
+      // Store actual registered user credentials
+      registerCustomUser(fullName, email, selectedRole);
+
+      // Attempt live Supabase registration if connected
+      if (isLiveSupabaseConfigured) {
+        try {
+          await supabase.auth.signUp({
+            email,
+            password: password || 'MedGoUser123!',
+            options: {
+              data: {
+                full_name: fullName,
+                role: selectedRole
+              }
+            }
+          });
+        } catch {
+          // Gracefully continue in offline/fallback mode
+        }
+      }
+
       if (selectedRole === 'doctor') {
         setSuccessNotice(t('auth.doctorPendingNotice'));
+      } else if (selectedRole === 'admin') {
+        navigate('/admin/dashboard');
       } else {
-        loginDemoUser('patient');
         navigate('/patient/dashboard');
       }
     }

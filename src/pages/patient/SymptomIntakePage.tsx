@@ -142,7 +142,7 @@ export const SymptomIntakePage: React.FC = () => {
 
       const consultation = await ConsultationService.createConsultation({
         patientId: user?.id || 'user-patient-001',
-        patientName: user?.full_name || 'Ramesh Naidu',
+        patientName: user?.full_name || 'Patient',
         symptoms: symptomsPayload,
         specialtyName: triageResult?.suggestedSpecialty || 'General Medicine'
       });
