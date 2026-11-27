@@ -24,15 +24,10 @@
   }
 }
 
-/* Accessibility high-contrast & focus outlines */
+/* Accessibility focus outlines */
 :focus-visible {
   outline: 3px solid #0D9488;
   outline-offset: 2px;
-}
-
-/* Touch targets: at least 44px for accessibility */
-button, a, input, select, textarea {
-  min-height: 44px;
 }
 
 /* Leaflet map styles */
